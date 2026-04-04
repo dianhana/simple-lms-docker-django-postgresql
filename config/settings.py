@@ -9,6 +9,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = os.environ.get('SECRET_KEY', 'django-insecure-default-key')
 DEBUG = os.environ.get('DEBUG', '1') == '1'
 ALLOWED_HOSTS = ['*']
+AUTH_USER_MODEL = 'users.User'
 
 
 # APPLICATIONS
@@ -19,6 +20,9 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'users',
+    'courses',
+    'enrollments',
 ]
 
 
