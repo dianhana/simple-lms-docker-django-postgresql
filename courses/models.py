@@ -20,11 +20,11 @@ class Category(models.Model):
 
 class CourseQuerySet(models.QuerySet):
     def for_listing(self):
-        return self.select_related('instructor', 'category') \
-                   .prefetch_related('lessons')
+        return self.select_related('instructor', 'category')
 
 
 class Course(models.Model):
+    
     title = models.CharField(max_length=255)
     description = models.TextField(blank=True, null=True)
     instructor = models.ForeignKey(
