@@ -20,9 +20,14 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+
+    # apps kamu
     'users',
     'courses',
     'enrollments',
+
+    # ✅ TAMBAHAN SILK
+    'silk',
 ]
 
 
@@ -30,6 +35,10 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
+
+    # ✅ Silk middleware (taruh di atas common middleware biar optimal)
+    'silk.middleware.SilkyMiddleware',
+
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
@@ -98,10 +107,18 @@ USE_I18N = True
 USE_TZ = True
 
 
-# STATIC FILES (WAJIB DI TUGAS)
+# STATIC FILES
 STATIC_URL = '/static/'
 STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 
 
 # DEFAULT PRIMARY KEY
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+
+# =========================
+# 🔥 DJANGO SILK SETTINGS (OPSIONAL TAPI BAGUS BUAT TUGAS)
+# =========================
+SILKY_PYTHON_PROFILER = True
+SILKY_INTERCEPT_PERCENT = 100  # tangkap semua request
+SILKY_MAX_RECORDED_REQUESTS = 1000
